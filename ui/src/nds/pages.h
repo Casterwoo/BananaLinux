@@ -44,7 +44,7 @@ namespace banana::nds
 	{
 	public:
 		// be: the off-screen target; screen: the screen index to draw (beginScreen/endScreen); w x h: the panel's
-		// device px (640x480 or 1024x768); assets: the rnds assets folder (../banana/fonts/Inter-*.ttf); light: the
+		// device px (640x480 or 1024x768); assets: the rnds assets folder (fonts/Inter-*.ttf); light: the
 		// theme's palette (banana::pal(light), with the user theme's colours and the accent set by the host)
 		Pages(rnds::Backend* be, int screen, int w, int h, const std::string& assets, bool light = false);
 		~Pages();

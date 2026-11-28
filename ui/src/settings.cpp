@@ -215,8 +215,8 @@ namespace banana
 		: be(b), assets(a), data(d), s(scale), light(variant == "light")
 	{
 		budget = (size_t)(CACHE_1X * (double)s * s);
-		R = rnds::Font::load(assets + "/../banana/fonts/Inter-Regular.ttf");
-		M = rnds::Font::load(assets + "/../banana/fonts/Inter-Medium.ttf");
+		R = rnds::Font::load(assets + "/fonts/Inter-Regular.ttf");
+		M = rnds::Font::load(assets + "/fonts/Inter-Medium.ttf");
 		const char* tool = getenv("BANANA_WIFI");	// the test's stand-in
 		wifiTool = tool ? tool : "/usr/libexec/banana/wifi";
 		wifiConf = data + "/wifi.conf";
@@ -261,13 +261,14 @@ namespace banana
 			fontsLoaded = fonts;
 			// a user theme's fonts (rnds::themeFiles) on its palettes; one that doesn't load: the menu's own
 			const std::string& ownR = rnds::themeFiles.fontRegular, &ownM = rnds::themeFiles.fontMedium;
-			const std::string menuR = assets + "/../banana/fonts/Inter-Regular.ttf", menuM = assets + "/../banana/fonts/Inter-Medium.ttf";
+			const std::string menuR = assets + "/fonts/Inter-Regular.ttf", menuM = assets + "/fonts/Inter-Medium.ttf";
 			R = rnds::Font::load(clean ? fontDir + "/Inter-Regular.ttf" : !ownR.empty() ? ownR : menuR);
 			M = rnds::Font::load(clean ? fontDir + "/Inter-Medium.ttf" : !ownM.empty() ? ownM : menuM);
 			if (!R || !M)
 			{
-				R = rnds::Font::load(menuR);
-				M = rnds::Font::load(menuM);
+				// (the pixel font: on every card and in every test's asset folder, so Settings is never drawn with no font)
+				R = rnds::Font::load(assets + "/fonts/PixelifySans-Regular.ttf");
+				M = rnds::Font::load(assets + "/fonts/PixelifySans-Medium.ttf");
 				cleanFonts = false;
 			}
 		}

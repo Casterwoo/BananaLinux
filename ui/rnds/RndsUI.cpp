@@ -498,10 +498,14 @@ namespace rnds
 			// a user theme's fonts (themeFiles), else the theme's own; one that doesn't load falls back
 			R = themeFiles.fontRegular.empty() ? nullptr : Font::load(themeFiles.fontRegular);
 			M = themeFiles.fontMedium.empty() ? nullptr : Font::load(themeFiles.fontMedium);
-			// the menu's own typeface: Inter, beside the rnds assets (banana/fonts). The pixel font is still there for a
-			// theme that names it ("font": "pixel", the theme studio's list)
-			if (!R) R = Font::load(dir + "/../banana/fonts/Inter-Regular.ttf");
-			if (!M) M = Font::load(dir + "/../banana/fonts/Inter-Medium.ttf");
+			// the menu's own typeface: Inter, in the rnds assets (a copy of banana/fonts: a theme's or a test's own asset
+			// folder has to stand alone). The pixel font is still there for a theme that names it ("font": "pixel"), and
+			// is the last resort: a font that failed to load left the menu drawing with none (ui/tests/ux.sh's pseudo
+			// language, whose asset folder holds only rnds/)
+			if (!R) R = Font::load(dir + "/fonts/Inter-Regular.ttf");
+			if (!M) M = Font::load(dir + "/fonts/Inter-Medium.ttf");
+			if (!R) R = Font::load(dir + "/fonts/PixelifySans-Regular.ttf");
+			if (!M) M = Font::load(dir + "/fonts/PixelifySans-Medium.ttf");
 			shell = std::make_shared<const Bitmap>(loadPng("game_slot.png"));
 			std::string sfx = s > 1.3f ? "@1.6x.png" : "@1x.png";
 			logo = loadPng("logo" + sfx);

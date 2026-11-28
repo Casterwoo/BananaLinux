@@ -419,8 +419,10 @@ namespace banana::nds
 		void loadFonts()
 		{
 			const auto& f = rnds::themeFiles;
-			R = rnds::Font::load(f.fontRegular.empty() ? assets + "/../banana/fonts/Inter-Regular.ttf" : f.fontRegular);
-			M = rnds::Font::load(f.fontMedium.empty() ? assets + "/../banana/fonts/Inter-Medium.ttf" : f.fontMedium);
+			R = rnds::Font::load(f.fontRegular.empty() ? assets + "/fonts/Inter-Regular.ttf" : f.fontRegular);
+			M = rnds::Font::load(f.fontMedium.empty() ? assets + "/fonts/Inter-Medium.ttf" : f.fontMedium);
+			if (!R) R = rnds::Font::load(assets + "/fonts/PixelifySans-Regular.ttf");
+			if (!M) M = rnds::Font::load(assets + "/fonts/PixelifySans-Medium.ttf");
 		}
 		float X(float v) const { return v * s; }
 		float px() const { return std::max(1.0f, std::round(s)); }	// one pixel of the look, device px
