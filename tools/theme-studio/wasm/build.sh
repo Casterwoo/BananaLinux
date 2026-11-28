@@ -72,8 +72,8 @@ open(conf, "w", encoding="utf-8").write(re.sub(r"(?m)^folder = /usr/share/banana
 PY
 mkdir -p "$STAGE/rnds" "$STAGE/banana/fonts"
 (cd "$UI/assets/rnds" && cp -r fonts icons systems.cfg ./*.png "$STAGE/rnds/")
-# the Chinese font (7 MB) is only loaded when a language needs it, and the Studio has no language setting
-rm -f "$STAGE"/rnds/fonts/fusion-pixel-*.ttf
+# the Chinese font (10 MB) is only loaded when a language needs it, and the Studio has no language setting
+rm -f "$STAGE"/rnds/fonts/NotoSansSC-*.ttf
 cp "$UI"/assets/banana/fonts/*.ttf "$STAGE/banana/fonts/"
 cp "$UI"/assets/banana/*.png "$STAGE/banana/"
 

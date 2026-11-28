@@ -215,8 +215,8 @@ namespace banana
 		: be(b), assets(a), data(d), s(scale), light(variant == "light")
 	{
 		budget = (size_t)(CACHE_1X * (double)s * s);
-		R = rnds::Font::load(assets + "/fonts/PixelifySans-Regular.ttf");
-		M = rnds::Font::load(assets + "/fonts/PixelifySans-Medium.ttf");
+		R = rnds::Font::load(assets + "/../banana/fonts/Inter-Regular.ttf");
+		M = rnds::Font::load(assets + "/../banana/fonts/Inter-Medium.ttf");
 		const char* tool = getenv("BANANA_WIFI");	// the test's stand-in
 		wifiTool = tool ? tool : "/usr/libexec/banana/wifi";
 		wifiConf = data + "/wifi.conf";
@@ -251,21 +251,23 @@ namespace banana
 		}
 		// (and now and then anyway: texts that came and went, a clock's minutes, a scan's networks, would pile up)
 		if (look != drawnLook || cache.size() > 1000) { cache.clear(); cacheBytes = 0; drawnLook = look; }	// (also for a new accent: the boxes are drawn again)
-		// the Carts theme writes in Inter (a clean typeface), the others in the theme's Pixelify Sans
+		// the menu writes in Inter; the Carts theme takes the card's copy of it when there is one (banana/fonts, a theme
+		// author's), and a user theme may name its own fonts (rnds::themeFiles)
 		bool clean = v == "carts" && !fontDir.empty();
 		std::string fonts = clean ? "carts" : rnds::themeFiles.fontRegular + "|" + rnds::themeFiles.fontMedium;
 		if (clean != cleanFonts || !R || fonts != fontsLoaded)
 		{
 			cleanFonts = clean;
 			fontsLoaded = fonts;
-			// a user theme's fonts (rnds::themeFiles) on its Pixel palettes; one that doesn't load: the theme's
+			// a user theme's fonts (rnds::themeFiles) on its palettes; one that doesn't load: the menu's own
 			const std::string& ownR = rnds::themeFiles.fontRegular, &ownM = rnds::themeFiles.fontMedium;
-			R = rnds::Font::load(clean ? fontDir + "/Inter-Regular.ttf" : !ownR.empty() ? ownR : assets + "/fonts/PixelifySans-Regular.ttf");
-			M = rnds::Font::load(clean ? fontDir + "/Inter-Medium.ttf" : !ownM.empty() ? ownM : assets + "/fonts/PixelifySans-Medium.ttf");
+			const std::string menuR = assets + "/../banana/fonts/Inter-Regular.ttf", menuM = assets + "/../banana/fonts/Inter-Medium.ttf";
+			R = rnds::Font::load(clean ? fontDir + "/Inter-Regular.ttf" : !ownR.empty() ? ownR : menuR);
+			M = rnds::Font::load(clean ? fontDir + "/Inter-Medium.ttf" : !ownM.empty() ? ownM : menuM);
 			if (!R || !M)
 			{
-				R = rnds::Font::load(assets + "/fonts/PixelifySans-Regular.ttf");
-				M = rnds::Font::load(assets + "/fonts/PixelifySans-Medium.ttf");
+				R = rnds::Font::load(menuR);
+				M = rnds::Font::load(menuM);
 				cleanFonts = false;
 			}
 		}
@@ -4597,10 +4599,10 @@ namespace banana
 		crSel = 0; crTop = 0;
 		if (!cjkLoaded && !lang::active())
 		{
-			// names in any script: the CJK pixel font (only when no language has it already: replacing the fallback
+			// names in any script: the CJK font (only when no language has it already: replacing the fallback
 			// font deadlocks, see change())
 			cjkLoaded = true;
-			if (auto f = rnds::Font::load(assets + "/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")) rnds::setFallbackFont(f, 12, s);
+			if (auto f = rnds::Font::load(assets + "/fonts/NotoSansSC-Medium.ttf")) rnds::setFallbackFont(f, rnds::FALLBACK_EM, s);
 		}
 		page = CREDITS;
 	}
@@ -5052,11 +5054,11 @@ namespace banana
 	void Settings::loadCjkFont()
 	{
 		if (cjkLoaded || lang::active()) return;
-		// the CJK pixel font, which the menu reads only for a language that needs it (main.cpp: with another language
+		// the CJK font, which the menu reads only for a language that needs it (main.cpp: with another language
 		// than English it is read already, and setFallbackFont must not replace it: its old font's destructor waits on
 		// the lock setFallbackFont holds): the list and the question show each language's own words
 		cjkLoaded = true;
-		if (auto f = rnds::Font::load(assets + "/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")) rnds::setFallbackFont(f, 12, s);
+		if (auto f = rnds::Font::load(assets + "/fonts/NotoSansSC-Medium.ttf")) rnds::setFallbackFont(f, rnds::FALLBACK_EM, s);
 	}
 
 	void Settings::openLangPick(bool setup)

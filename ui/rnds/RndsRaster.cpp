@@ -434,12 +434,13 @@ namespace rnds
 	static FT_Library sFt = nullptr;
 	static std::mutex sFtLock;
 
-	// Banana: the fallback font for the characters a style's font doesn't have (CJK), and its native pixel size: its
-	// glyphs are drawn at a whole multiple of it on the device (a pixel font is sharp only there), chosen from the text's
-	// device size (sDeviceScale: device px per CSS px, the host's)
+	// Banana: the fallback font for the characters a style's font doesn't have (CJK), and its size against the Latin's
+	// em (FALLBACK_EM: 1.0 sets a CJK outline face at the size of the Latin beside it, as a browser does), chosen from
+	// the text's device size (sDeviceScale: device px per CSS px, the host's). An outline face is drawn at any size; the
+	// pixel font it replaces could only be sharp at whole multiples of its 12 px grid, and was snapped to them.
 	static std::shared_ptr<Font> sFallback;
-	static float sFallbackPx = 12, sDeviceScale = 1;
-	void setFallbackFont(std::shared_ptr<Font> f, float pixelSize, float deviceScale)
+	static float sFallbackEm = FALLBACK_EM, sDeviceScale = 1;
+	void setFallbackFont(std::shared_ptr<Font> f, float emScale, float deviceScale)
 	{
 		// the font it replaces is released after the lock: its destructor takes sFtLock (FT_Done_Face), so dropping it
 		// under the lock deadlocked the caller (0.5.0-beta.3: Settings > Credits froze the menu in English, where the
@@ -448,15 +449,14 @@ namespace rnds
 		{
 			std::lock_guard<std::mutex> lock(sFtLock);
 			old = std::move(sFallback);
-			sFallback = std::move(f); sFallbackPx = pixelSize; sDeviceScale = deviceScale > 0 ? deviceScale : 1;
+			sFallback = std::move(f); sFallbackEm = emScale > 0 ? emScale : FALLBACK_EM; sDeviceScale = deviceScale > 0 ? deviceScale : 1;
 		}
 	}
-	// the fallback's device size for text of `device` px: the whole multiple of its pixel size nearest the text's em (as
-	// a CJK typeface is set at the same size as the Latin beside it), never under one pixel per pixel
+	// the fallback's device size for text of `device` px: the text's own size, in the fallback's em (no grid to snap to)
 	static float fallbackSize(float device)
 	{
-		long k = std::lround(device / sFallbackPx);
-		return sFallbackPx * (float)(k < 1 ? 1 : k);
+		float px = device * sFallbackEm;
+		return px > 0.5f ? px : 1;
 	}
 
 	static std::u32string (*sTranslate)(const std::u32string&) = nullptr;
@@ -768,16 +768,19 @@ namespace rnds
 		float baseline = pad + topFrac + baselineCss * scale;
 		bool subpixel = (gTextMode & 1) != 0;
 		FT_Int32 flags = (gTextMode & 2) ? (FT_LOAD_NO_HINTING | FT_LOAD_NO_BITMAP) : FT_LOAD_TARGET_LIGHT;
-		// (Banana: a fallback character is drawn with its own face, at its own size: fallbackSize)
+		// (Banana: a fallback character is drawn with its own face, at its own size: fallbackSize, and hinted even where
+		// the Latin is not: a hanzi's strokes are thin at one pixel, and unhinted they blur into each other)
 		int fbSize64 = 0;
 		for (size_t i = 0; i < line.text.size(); i++)
 		{
 			unsigned gi;
 			Font* fnt = st.font->faceFor(line.text[i], gi);
 			int glyphSize64 = size64;
+			FT_Int32 glyphFlags = flags;
 			if (fnt != st.font.get())
 			{
 				glyphSize64 = roundi(fallbackSize(size) * 64);
+				glyphFlags = FT_LOAD_TARGET_LIGHT | FT_LOAD_NO_BITMAP;
 				if (fbSize64 != glyphSize64) { FT_Set_Char_Size(fnt->mFace, 0, (FT_F26Dot6)glyphSize64, 72, 72); fbSize64 = glyphSize64; }
 			}
 			FT_Face face = fnt->mFace;
@@ -790,13 +793,13 @@ namespace rnds
 			bool fresh = true;
 			if (!subpixel)
 			{
-				auto r = fnt->mGlyphs.emplace(Font::Key3{ gi, (uint32_t)glyphSize64, (uint32_t)flags }, Font::Glyph());
+				auto r = fnt->mGlyphs.emplace(Font::Key3{ gi, (uint32_t)glyphSize64, (uint32_t)glyphFlags }, Font::Glyph());
 				gl = &r.first->second;
 				fresh = r.second;
 			}
 			if (fresh)
 			{
-				if (FT_Load_Glyph(face, gi, flags) != 0)
+				if (FT_Load_Glyph(face, gi, glyphFlags) != 0)
 					continue;
 				if (subpixel && face->glyph->format == FT_GLYPH_FORMAT_OUTLINE)
 					FT_Outline_Translate(&face->glyph->outline, (FT_Pos)roundi((penX - ix) * 64), 0);

@@ -114,7 +114,7 @@ namespace banana::nds
 	}
 	static std::shared_ptr<rnds::Font> font(bool medium)
 	{
-		if (!fonts[medium]) fonts[medium] = rnds::Font::load(assetsDir + (medium ? "/fonts/PixelifySans-Medium.ttf" : "/fonts/PixelifySans-Regular.ttf"));
+		if (!fonts[medium]) fonts[medium] = rnds::Font::load(assetsDir + (medium ? "/../banana/fonts/Inter-Medium.ttf" : "/../banana/fonts/Inter-Regular.ttf"));
 		return fonts[medium];
 	}
 

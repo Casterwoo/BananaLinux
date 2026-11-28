@@ -129,7 +129,7 @@
           "text": "SPECIMEN {pad(cursor + 1, 2)} / {pad(count, 2)}",
           "size": 12,
           "color": "#6ff0dc",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 1
         },
         {
@@ -140,7 +140,7 @@
           "size": 30,
           "color": "#e6fbff",
           "w": 248,
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "wrap": true,
           "maxLines": 2,
           "lineHeight": 32,
@@ -199,7 +199,7 @@
               "text": "LAST DIVE",
               "size": 12,
               "color": "#ff7a6b",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 1
             },
             {
@@ -306,7 +306,7 @@
               "text": "UNCHARTED",
               "size": 12,
               "color": "#ff7a6b",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 1
             },
             {
@@ -459,7 +459,7 @@
                     "color": "=mix(item.color, '#021a2e', 0.75)",
                     "w": 134,
                     "align": "center",
-                    "font": "pixel-medium",
+                    "font": "inter-medium",
                     "wrap": true,
                     "maxLines": 2,
                     "lineHeight": 17
@@ -620,7 +620,7 @@
               "size": 22,
               "color": "#e6fbff",
               "w": 196,
-              "font": "pixel-medium",
+              "font": "inter-medium",
               "wrap": true,
               "maxLines": 4,
               "lineHeight": 24
@@ -690,7 +690,7 @@
           "size": 12,
           "color": "#6ff0dc",
           "w": 320,
-          "font": "pixel",
+          "font": "inter",
           "spacing": 1
         },
         {
@@ -701,7 +701,7 @@
           "size": 26,
           "color": "#e6fbff",
           "w": 320,
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "wrap": true,
           "maxLines": 3,
           "lineHeight": 28,
@@ -750,7 +750,7 @@
               "text": "LOG ENTRY {pad(game.index + 1, 3)}",
               "size": 12,
               "color": "#ff7a6b",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 1
             },
             {
@@ -891,7 +891,7 @@
           "size": 18,
           "color": "#e6fbff",
           "w": 420,
-          "font": "pixel-medium"
+          "font": "inter-medium"
         },
         {
           "type": "text",
@@ -902,7 +902,7 @@
           "color": "#8fc6cf",
           "w": 170,
           "align": "right",
-          "font": "pixel"
+          "font": "inter"
         },
         {
           "type": "list",
@@ -1044,7 +1044,7 @@
                     "color": "=sel ? '#6a3a2a' : mist",
                     "w": 86,
                     "align": "right",
-                    "font": "pixel"
+                    "font": "inter"
                   }
                 ],
                 "radius": 23,
@@ -1196,7 +1196,7 @@
               "size": 22,
               "color": "#e6fbff",
               "w": 196,
-              "font": "pixel-medium",
+              "font": "inter-medium",
               "wrap": true,
               "maxLines": 4,
               "lineHeight": 24
@@ -1248,7 +1248,7 @@
           "color": "#e6fbff",
           "w": 640,
           "align": "center",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "spacing": 4,
           "opacity": "=easeOut(clamp(launch.progress * 3, 0, 1))"
         }
@@ -1286,7 +1286,7 @@
           "color": "#6ff0dc",
           "w": 640,
           "align": "center",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "shadow": {
             "x": 0,
             "y": 3,
@@ -1302,7 +1302,7 @@
           "color": "#e6fbff",
           "w": 640,
           "align": "center",
-          "font": "pixel-medium"
+          "font": "inter-medium"
         },
         {
           "type": "rect",
@@ -1708,7 +1708,7 @@
           "color": "#e6fbff",
           "w": 110,
           "align": "center",
-          "font": "pixel-medium"
+          "font": "inter-medium"
         },
         {
           "type": "text",
@@ -1803,7 +1803,7 @@
               "text": "{clock}",
               "size": 16,
               "color": "#6ff0dc",
-              "font": "pixel-medium"
+              "font": "inter-medium"
             },
             {
               "type": "text",
@@ -1814,7 +1814,7 @@
               "color": "#6ff0dca0",
               "w": 40,
               "align": "right",
-              "font": "pixel"
+              "font": "inter"
             }
           ],
           "radius": 8,
@@ -1900,7 +1900,7 @@
           "color": "#e6fbff",
           "w": 90,
           "align": "right",
-          "font": "pixel",
+          "font": "inter",
           "visible": "=battery >= 0"
         }
       ],

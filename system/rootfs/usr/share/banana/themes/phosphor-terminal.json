@@ -2,7 +2,7 @@
   "name": "Phosphor Terminal",
   "author": "Banana Theme Studio",
   "base": "dark",
-  "font": "pixel",
+  "font": "inter",
   "screens": {
     "home": {
       "top": [
@@ -68,7 +68,7 @@
           "size": 34,
           "color": "=ph",
           "w": 410,
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "shadow": {
             "x": 2,
             "y": 2,
@@ -372,7 +372,7 @@
                 "size": 17,
                 "color": "=sel ? bg : ph",
                 "w": 150,
-                "font": "pixel-medium"
+                "font": "inter-medium"
               },
               {
                 "type": "text",
@@ -547,7 +547,7 @@
           "size": 24,
           "color": "=hot",
           "w": 344,
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "wrap": true,
           "maxLines": 2
         },
@@ -1021,7 +1021,7 @@
           "size": 22,
           "color": "=hot",
           "w": 512,
-          "font": "pixel-medium"
+          "font": "inter-medium"
         },
         {
           "type": "rect",
@@ -1297,7 +1297,7 @@
           "text": "BANANA tty1",
           "size": 15,
           "color": "=bg",
-          "font": "pixel-medium"
+          "font": "inter-medium"
         },
         {
           "type": "text",

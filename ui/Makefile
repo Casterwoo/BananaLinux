@@ -138,7 +138,7 @@ install:
 	mkdir -p $(DESTDIR)/usr/share/banana/rnds $(DESTDIR)/usr/share/banana/splash $(DESTDIR)/usr/share/banana/banana
 	cp -r assets/rnds/. $(DESTDIR)/usr/share/banana/rnds/
 	cp -r assets/splash/. $(DESTDIR)/usr/share/banana/splash/
-	cp -r assets/banana/. $(DESTDIR)/usr/share/banana/banana/	# (fonts/: Inter, the Carts theme's)
+	cp -r assets/banana/. $(DESTDIR)/usr/share/banana/banana/	# (fonts/: Inter, the menu's)
 	# the menu's languages (lang.h): one file each, the menu's and the DS emulators' translations
 	mkdir -p $(DESTDIR)/usr/share/banana/lang
 	cp -r assets/lang/. $(DESTDIR)/usr/share/banana/lang/

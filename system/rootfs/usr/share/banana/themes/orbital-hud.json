@@ -205,7 +205,7 @@
           "text": "PAYLOAD",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "w": 140
         },
@@ -216,7 +216,7 @@
           "text": "{pad(sys.games, 3)}",
           "size": 22,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": 140
         },
         {
@@ -226,7 +226,7 @@
           "text": "SORTIES",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "w": 140
         },
@@ -237,7 +237,7 @@
           "text": "{pad(sys.played, 3)}",
           "size": 22,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": 140
         },
         {
@@ -247,7 +247,7 @@
           "text": "FLIGHT TIME",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "align": "right",
           "w": 130
@@ -259,7 +259,7 @@
           "text": "=either(sys.time, '0m')",
           "size": 22,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "align": "right",
           "w": 130
         },
@@ -270,7 +270,7 @@
           "text": "SECTOR",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "align": "right",
           "w": 130
@@ -282,7 +282,7 @@
           "text": "{pad(cursor + 1, 2)}/{pad(count, 2)}",
           "size": 22,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "align": "right",
           "w": 130
         },
@@ -309,7 +309,7 @@
           "text": "=sys.fav ? '* MARKED' : ''",
           "size": 11,
           "color": "=amber",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         },
         {
@@ -333,7 +333,7 @@
           "text": "=either(upper(sys.maker), 'UNKNOWN') + '  //  ' + upper(plural(sys.games, 'target'))",
           "size": 11,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 3,
@@ -346,7 +346,7 @@
           "text": "RESUME > {upper(sys.resumeTitle)}",
           "size": 10,
           "color": "=amber",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 2,
@@ -378,7 +378,7 @@
           "text": "DOCKING BAYS",
           "size": 12,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 3
         },
         {
@@ -388,7 +388,7 @@
           "text": "BAY {pad(cursor + 1, 2)} / {pad(count, 2)}",
           "size": 13,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": 200,
           "align": "right"
         },
@@ -454,7 +454,7 @@
                 "text": "BAY {pad(i + 1, 2)}",
                 "size": 10,
                 "color": "=sel ? line : dim",
-                "font": "pixel",
+                "font": "inter",
                 "spacing": 1
               },
               {
@@ -484,7 +484,7 @@
                 "text": "{upper(item.name)}",
                 "size": 11,
                 "color": "=ink",
-                "font": "pixel",
+                "font": "inter",
                 "w": 124,
                 "align": "center",
                 "spacing": 1
@@ -496,7 +496,7 @@
                 "text": "{pad(item.games, 3)} TGT",
                 "size": 10,
                 "color": "=sel ? line : soft",
-                "font": "pixel",
+                "font": "inter",
                 "w": 124,
                 "align": "center"
               },
@@ -555,7 +555,7 @@
           "text": "{upper(sys.name)}  //  {upper(plural(sys.games, 'target'))}  //  {either(sys.time, '0m')} LOGGED",
           "size": 11,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 1
@@ -593,7 +593,7 @@
                     "text": "{item.key}",
                     "size": 11,
                     "color": "=line",
-                    "font": "pixel"
+                    "font": "inter"
                   }
                 ],
                 "layout": "row",
@@ -607,7 +607,7 @@
                 "text": "{upper(item.label)}",
                 "size": 11,
                 "color": "=soft",
-                "font": "pixel"
+                "font": "inter"
               }
             ],
             "layout": "row",
@@ -694,7 +694,7 @@
           "text": "TGT-{pad(cursor + 1, 3)}",
           "size": 10,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         },
         {
@@ -704,7 +704,7 @@
           "text": "{upper(sys.name)}",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "w": 120,
           "align": "right"
         },
@@ -722,7 +722,7 @@
               "text": "MISSION FILE",
               "size": 10,
               "color": "=line",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 3
             },
             {
@@ -753,7 +753,7 @@
               "text": "SORTIES",
               "size": 10,
               "color": "=soft",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 2
             },
             {
@@ -763,7 +763,7 @@
               "text": "=pad(num(game.plays), 3)",
               "size": 14,
               "color": "=ink",
-              "font": "pixel-medium",
+              "font": "inter-medium",
               "w": 150,
               "align": "right"
             },
@@ -782,7 +782,7 @@
               "text": "FLIGHT TIME",
               "size": 10,
               "color": "=soft",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 2
             },
             {
@@ -792,7 +792,7 @@
               "text": "=either(game.time, '0m')",
               "size": 14,
               "color": "=ink",
-              "font": "pixel-medium",
+              "font": "inter-medium",
               "w": 150,
               "align": "right"
             },
@@ -811,7 +811,7 @@
               "text": "LAST CONTACT",
               "size": 10,
               "color": "=soft",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 2
             },
             {
@@ -821,7 +821,7 @@
               "text": "=upper(either(game.last, 'never'))",
               "size": 14,
               "color": "=ink",
-              "font": "pixel-medium",
+              "font": "inter-medium",
               "w": 180,
               "align": "right"
             },
@@ -840,7 +840,7 @@
               "text": "STATUS",
               "size": 10,
               "color": "=soft",
-              "font": "pixel",
+              "font": "inter",
               "spacing": 2
             },
             {
@@ -856,7 +856,7 @@
                   "text": "=game.fav ? 'PRIORITY' : num(game.plays) > 0 ? 'ACTIVE' : 'STANDBY'",
                   "size": 10,
                   "color": "=game.fav ? amber : num(game.plays) > 0 ? line : soft",
-                  "font": "pixel",
+                  "font": "inter",
                   "w": 96,
                   "align": "center",
                   "spacing": 1
@@ -881,7 +881,7 @@
                   "text": "OBJECTIVES",
                   "size": 10,
                   "color": "=soft",
-                  "font": "pixel",
+                  "font": "inter",
                   "spacing": 2
                 },
                 {
@@ -891,7 +891,7 @@
                   "text": "{game.achLabel}",
                   "size": 10,
                   "color": "=ink",
-                  "font": "pixel",
+                  "font": "inter",
                   "w": 150,
                   "align": "right"
                 },
@@ -933,7 +933,7 @@
           "text": "TELEMETRY",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "visible": "=!empty"
         },
@@ -979,7 +979,7 @@
           "text": "{upper(empty.title)}",
           "size": 18,
           "color": "=amber",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": "100%",
           "align": "center",
           "visible": "=empty"
@@ -991,7 +991,7 @@
           "text": "{empty.hint}",
           "size": 11,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "w": 520,
           "align": "center",
           "wrap": true,
@@ -1021,7 +1021,7 @@
           "text": "TRACKING {pad(cursor + 1, 3)} / {pad(count, 3)}",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         }
       ],
@@ -1059,7 +1059,7 @@
           "text": "MISSION LOG // {upper(sys.name)}",
           "size": 12,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2,
           "w": 420
         },
@@ -1070,7 +1070,7 @@
           "text": "{pad(count, 3)} ENTRIES",
           "size": 12,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": 150,
           "align": "right"
         },
@@ -1131,7 +1131,7 @@
                 "text": "{pad(i + 1, 3)}",
                 "size": 11,
                 "color": "=sel ? line : dim",
-                "font": "pixel"
+                "font": "inter"
               },
               {
                 "type": "text",
@@ -1157,7 +1157,7 @@
                     "text": "=item.fav ? 'PRIORITY' : num(item.plays) > 0 ? 'ACTIVE' : 'STANDBY'",
                     "size": 10,
                     "color": "=item.fav ? amber : num(item.plays) > 0 ? line : soft",
-                    "font": "pixel",
+                    "font": "inter",
                     "w": 92,
                     "align": "center",
                     "spacing": 1
@@ -1190,7 +1190,7 @@
           "text": "NO TARGETS IN RANGE",
           "size": 14,
           "color": "=soft",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": "100%",
           "align": "center",
           "visible": "=empty"
@@ -1228,7 +1228,7 @@
                     "text": "{item.key}",
                     "size": 11,
                     "color": "=line",
-                    "font": "pixel"
+                    "font": "inter"
                   }
                 ],
                 "layout": "row",
@@ -1242,7 +1242,7 @@
                 "text": "{upper(item.label)}",
                 "size": 11,
                 "color": "=soft",
-                "font": "pixel"
+                "font": "inter"
               }
             ],
             "layout": "row",
@@ -1354,7 +1354,7 @@
           "text": "=launch.progress < 0.5 ? 'ACQUIRING LOCK' : 'LOCK ACQUIRED'",
           "size": 14,
           "color": "=launch.progress < 0.5 ? amber : line",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": "100%",
           "align": "center",
           "spacing": 4
@@ -1366,7 +1366,7 @@
           "text": "{upper(game.title)}",
           "size": 12,
           "color": "=ink",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 2
@@ -1406,7 +1406,7 @@
           "text": "IGNITION SEQUENCE",
           "size": 12,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 6
@@ -1418,7 +1418,7 @@
           "text": "T-{fixed((1 - launch.progress) * 3, 1)}",
           "size": 48,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": "100%",
           "align": "center"
         },
@@ -1453,7 +1453,7 @@
           "text": "THRUST",
           "size": 10,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         },
         {
@@ -1463,7 +1463,7 @@
           "text": "{round(launch.progress * 100)}%",
           "size": 10,
           "color": "=ink",
-          "font": "pixel",
+          "font": "inter",
           "w": 150,
           "align": "right"
         },
@@ -1474,7 +1474,7 @@
           "text": "{upper(sys.name)}  //  TGT-{pad(game.index + 1, 3)}",
           "size": 11,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "w": "100%",
           "align": "center",
           "spacing": 2
@@ -1675,7 +1675,7 @@
           "text": "ORBITAL//HUD",
           "size": 11,
           "color": "=line",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         },
         {
@@ -1685,7 +1685,7 @@
           "text": "=upper(view) + ' DECK'",
           "size": 11,
           "color": "=soft",
-          "font": "pixel",
+          "font": "inter",
           "spacing": 2
         },
         {
@@ -1695,7 +1695,7 @@
           "text": "T+{clock}",
           "size": 12,
           "color": "=ink",
-          "font": "pixel-medium",
+          "font": "inter-medium",
           "w": 110,
           "align": "right"
         },
@@ -1706,7 +1706,7 @@
           "text": "=online ? 'LINK OK' : 'NO LINK'",
           "size": 11,
           "color": "=online ? line : amber",
-          "font": "pixel",
+          "font": "inter",
           "w": 80,
           "align": "right",
           "spacing": 1
@@ -1749,7 +1749,7 @@
               "text": "{battery}",
               "size": 11,
               "color": "=ink",
-              "font": "pixel",
+              "font": "inter",
               "w": 32,
               "align": "right"
             }

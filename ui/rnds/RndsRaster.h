@@ -137,10 +137,14 @@ namespace rnds
 		bool upper = false;			// text-transform: uppercase
 	};
 
-	// Banana: a font for the characters the styles' fonts lack (CJK: a pixel font of pixelSize px, drawn at whole
-	// multiples of it), and the host's device px per CSS px; and the menu's language: every text laid out goes through
+	// Banana: the CJK fallback's size against the Latin's em. 1.0 sets a hanzi at the same em as the Latin beside it,
+	// which is how a browser sets it; a little over reads larger (an outline CJK face's strokes are lighter than the
+	// Latin's at one size). The one number to tune the fallback's size.
+	constexpr float FALLBACK_EM = 1.0f;
+	// Banana: a font for the characters the styles' fonts lack (CJK: an outline face, drawn at the text's own size,
+	// hinted), and the host's device px per CSS px; and the menu's language: every text laid out goes through
 	// translate first (nullptr: as it is)
-	void setFallbackFont(std::shared_ptr<Font> f, float pixelSize, float deviceScale);
+	void setFallbackFont(std::shared_ptr<Font> f, float emScale, float deviceScale);
 	void setTranslator(std::u32string (*translate)(const std::u32string&));
 	using Translator = std::u32string (*)(const std::u32string&);
 	Translator translator();	// (the one set: a text drawn as it is sets nullptr around it)

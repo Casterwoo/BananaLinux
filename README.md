@@ -418,7 +418,7 @@ Thanks to:
 - Olympicus for the Italian (Italiano) translation.
 - HANHITSI for the Finnish (Suomi) translation.
 - Pixelado Dev for the Spanish (Español) translation.
-- Majirefy for the Simplified Chinese (简体中文) translation. The characters are drawn with [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) (缝合像素字体) by TakWolf. To translate BananaOS into your language, ask for the translation document; `tools/lang-from-docx.py` turns a filled-in one into `ui/assets/lang/<language>.tsv`.
+- Majirefy for the Simplified Chinese (简体中文) translation. The characters are drawn with [Noto Sans SC](https://github.com/notofonts/noto-cjk) (思源黑体). To translate BananaOS into your language, ask for the translation document; `tools/lang-from-docx.py` turns a filled-in one into `ui/assets/lang/<language>.tsv`.
 - jesussaves-ai: the [BananaLinux Flasher](https://github.com/jesussaves-ai/banana-linux-flasher), the card writer for Windows, Linux and macOS, and in BananaOS the PS1 game panel, the game panel's idle dimming, the microphone routing and the Reset rows.
 - casualducko: the zero-copy panel patch for LÖVE apps on both panels (eReaderDS).
 - swouapiy: the shutdown animation (the boot animation backwards).

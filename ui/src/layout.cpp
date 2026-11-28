@@ -175,7 +175,7 @@ namespace banana
 		// fonts by name: the theme's, then the built-in ones
 		std::map<std::string, std::string> fontFiles;
 		std::map<std::string, std::shared_ptr<rnds::Font>> fonts;
-		std::string defaultFont = "pixel";
+		std::string defaultFont = "inter";
 
 		// data
 		std::vector<rnds::SysInfo> systems;
