@@ -1,0 +1,50 @@
+BananaDS's in-game menu: the CJK font is Noto Sans SC, an outlined face
+
+BananaLinux's menu draws its Chinese with Noto Sans SC (an outline face set
+at the text's own size); the Fusion Pixel 12px pixel font it replaced is no
+longer in the image, so the menu's hardcoded path left Chinese with no
+glyphs at all (boxes) in a running game's menu.
+
+Noto Sans SC comes first in the list, and the fallback font is no longer
+snapped to whole multiples of 12 px (that grid was the pixel font's): an
+outlined hanzi is drawn at the size of the Latin beside it, as the menu's
+own screens do.
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -170,8 +170,9 @@
+ /* ---------- text (stb_truetype) ---------- */
+ typedef struct { stbtt_fontinfo f; unsigned char *data; int ok; float asc; } font;   /* asc: per pixel of size */
+ static font F_MED, F_REG;
+-/* A translation's characters that Pixelify lacks (Chinese) come from Fusion Pixel 12px, a pixel font: drawn at a whole
+- * multiple of its 12 px in the panel's pixels, at whole-pixel positions, so it stays sharp (lang.h) */
++/* A translation's characters that Pixelify lacks (Chinese) come from Noto Sans SC, an outlined face set at the text's
++ * own size like the Latin beside it (BananaLinux's menu draws its Chinese the same way; the pixel font it replaced was
++ * drawn at whole multiples of its 12 px grid, and only sharp there) */
+ static font F_CJK;
+ static int font_load(font *F, const char *const *paths, int n) {
+     for (int i = 0; i < n && !F->ok; i++) {
+@@ -196,11 +197,10 @@
+     *s = (const char *)p;
+     return cp;
+ }
+-/* the font a character is drawn from, and its scale: F's, or the pixel font's at k x 12 px for one F lacks */
++/* the font a character is drawn from, and its scale: F's, or the CJK font's at the text's own size for one F lacks */
+ static font *glyph_font(font *F, int cp, float px, float *sc) {
+     if (F_CJK.ok && cp >= 0x80 && !stbtt_FindGlyphIndex(&F->f, cp) && stbtt_FindGlyphIndex(&F_CJK.f, cp)) {
+-        int k = (int)lroundf(px / 12.0f); if (k < 1) k = 1;
+-        *sc = stbtt_ScaleForMappingEmToPixels(&F_CJK.f, 12.0f * k);
++        *sc = stbtt_ScaleForMappingEmToPixels(&F_CJK.f, px);
+         return &F_CJK;
+     }
+     *sc = stbtt_ScaleForPixelHeight(&F->f, px);
+@@ -561,8 +561,9 @@
+         lang_done = 1;
+         if (lang_init("bananads")) {
+             const char *const cjk[] = { getenv("BANANADS_MENU_FONT_CJK"),
++                "/usr/share/banana/rnds/fonts/NotoSansSC-Medium.ttf",
+                 "/usr/share/banana/rnds/fonts/fusion-pixel-12px-proportional-zh_hans.ttf" };
+-            font_load(&F_CJK, cjk, 2);
++            font_load(&F_CJK, cjk, 3);
+             mlog("[menu] language %s, translated by %s\n", lang_name(), lang_by());
+         }
+     }
