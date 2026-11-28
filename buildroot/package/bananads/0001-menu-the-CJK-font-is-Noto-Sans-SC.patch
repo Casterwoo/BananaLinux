@@ -9,8 +9,11 @@ Noto Sans SC comes first in the list, and the fallback font is no longer
 snapped to whole multiples of 12 px (that grid was the pixel font's): an
 outlined hanzi is drawn at the size of the Latin beside it, as the menu's
 own screens do.
---- a/src/menu.c
-+++ b/src/menu.c
+
+(The build dir holds the SuperDrastic checkout, whose own src/menu.c is a
+different file: the paths are bananads/src/menu.c.)
+--- a/bananads/src/menu.c
++++ b/bananads/src/menu.c
 @@ -170,8 +170,9 @@
  /* ---------- text (stb_truetype) ---------- */
  typedef struct { stbtt_fontinfo f; unsigned char *data; int ok; float asc; } font;   /* asc: per pixel of size */
